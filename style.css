@@ -1809,6 +1809,37 @@ html, body {
   margin-top: 3px;
 }
 
+.btn-redeem-voucher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-redeem-voucher:hover {
+  background: #1fb95a;
+  transform: translateY(-1px);
+}
+
+.btn-redeem-voucher i {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-redeem-voucher[hidden] {
+  display: none;
+}
+
 /* Toast Message */
 .app-toast-alert {
   position: fixed;

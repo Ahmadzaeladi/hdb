@@ -39,12 +39,7 @@
     </div>
 
     <!-- Audio Element for Genuine Happy Birthday Song -->
-    <audio
-      id="hbdAudio"
-      src="assets/Gellen Martadinata - Selamat Ulang Tahun ( Unofficial Music Video & Lyric ).mp3"
-      preload="auto"
-      loop
-    ></audio>
+    <audio id="hbdAudio" src="assets/Selamat.mp3" preload="auto" loop></audio>
 
     <!-- Top Floating Bar: Audio & Ambient Control -->
     <header class="app-floating-nav">
@@ -86,7 +81,7 @@
 
             <div class="loading-editorial-copy">
               <p class="edition-sub">CELEBRATING LIFE &amp; MEMORIES</p>
-              <h1 class="edition-title">Surprise Kamu Sedang Disiapkan...</h1>
+              <!-- <h1 class="edition-title">Surprise Kamu Sedang Disiapkan...</h1> -->
               <p class="edition-status" id="loadingStatusText">
                 Mengumpulkan lembar-lembar kenangan terindah...
               </p>
@@ -403,7 +398,7 @@
           <header class="celebration-hero">
             <span class="hero-kicker">A MILESTONE MOMENT</span>
             <h2 class="hero-name" id="hbdCelebrantName">
-              Happy Birthday, Alya Putri!
+              Happy Birthday, Naira
             </h2>
             <p class="hero-sub" id="cakeInstruction">
               Ketuk lilin untuk meniup &amp; memanjatkan permohonan 🕯️
@@ -476,15 +471,12 @@
              FEATURE: INTERACTIVE SCRATCH-OFF GIFT CARD
              ============================================== -->
           <div class="scratch-card-section">
-            <div class="section-badge-header">
-              <i data-lucide="ticket"></i>
-              <span>SCRATCH &amp; REVEAL VOUCHER</span>
-            </div>
-
             <div class="scratch-container">
               <div class="scratch-reward-layer" id="scratchRewardLayer">
                 <div class="reward-icon">🎁</div>
-                <h5 class="reward-title" id="rewardTitle">VOUCHER BAHAGIA</h5>
+                <h5 class="reward-title" id="rewardTitle">
+                  VOUCHER GRATIS ES KRIM MOMOYO 1 EMBER
+                </h5>
                 <div class="reward-code-stamp">NO. HBD-2026-SPECIAL</div>
               </div>
               <!-- Canvas Overlay for Scratching -->
@@ -531,7 +523,7 @@
           <div class="love-letter-section">
             <div class="section-badge-header">
               <i data-lucide="mail"></i>
-              <span>SURAT SPESIAL UNTUKMU</span>
+              <span>SURAT SPESIAL</span>
             </div>
 
             <div
@@ -561,6 +553,16 @@
             <div class="balloon-parade" id="balloonCluster">
               <!-- Dynamic Balloons -->
             </div>
+            <a
+              class="btn-redeem-voucher"
+              id="btnRedeemVoucher"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tukar voucher melalui WhatsApp"
+              hidden
+            >
+              <span>Tukar Voucher</span>
+            </a>
           </div>
 
           <!-- Bottom Spacer so content is never hidden behind floating player -->

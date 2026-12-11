@@ -68,21 +68,17 @@ document.addEventListener("DOMContentLoaded", () => {
     pin: "1212",
     hint: "Format: <strong>DDMM</strong> (Tanggal &amp; bulan lahir kamu, contoh: 12 Desember = <strong>1212</strong>)",
     sender: "Dari seorang teman yang selalu mendoakanmu.",
-    letter: `Kalau lu baca surat ini. Brarti gw udah berhasil ngasih kado buat lu. 
+    letter: `Hallo Nai,
     
-    "Selamat Ulang Tahun Ya Naira". Semoga lu selalu sehat, bahagia, dan sukses dalam segala hal.
+    "Selamat Ulang Tahun Ya". Semoga panjang dan berkah umur, bahagia, dan sukses dalam segala hal.
     
-    Maaf ya nai. gw gk bisa ngasih kado ini secara langsung, dan mungkin kado ini gk seberapa buat lu nai. Tapi ini kado yang terbaik yang bisa gw kasih buat lu. Semoga lu suka ya nai.
+    Terima kasih nai sudah menjadi teman yang baik. Di kesempatan kali ini gw juga mau ngasih tau, gw tuh suka sama lu nai. Tapi tenang, gw gk akan ngejarlu. Gw cuma mau bilang doang, gk ada maksud apapun. lagi pula, gw udh gk ada energi lagi untuk ngejar seseorang. Dan gw masih belum pantas dan siap. just friend juga not bad 😄. 
     
-    Terima kasih nai sudah menjadi teman yang baik. ngajak gw main, walaupun gw cuma bisa diam. Di kesempatan kali ini gw juga mau ungkapin perasaan gw ke lu, gw tuh suka sama lu nai. Tapi tenang, lu gk usah mikirin perasaan gw. Gw gk mau perasaan ini memberatkan lu, Gw cuma mau bilang doang, gk ada maksud apapun.
-    
-    Dikehidupan yang sekali ini, sayang kalau kita tidak bisa ngungkapin perasaan kita ke orang yang kita suka. Gw juga gk mau memendam apapun, karena itu sangat mengganggu buat gw nai. Sebenarnya gw pengen bilang ini langsung ke lu, tapi gw gk nemu moment yang pas. 
+    Dikehidupan yang sekali ini, sayang kalau kita tidak bisa bilang heheee. Gw juga gk mau memendam apapun, karena itu sangat mengganggu buat gw nai. 
 
-    Lu juga pernah bilang kan sama gw kalo lu gk mau menjalin hubungan sama siapapun. Entah karena lu benar trauma atau emang bukan gw orangnya. Tapi, gw menghargai itu nai. Gw sadar gw terlalu menyedihkan untuk membuat orang bahagia.
+    Gw gk tau setelah lu baca surat ini, lu bakal ngejauh atau nggk. tetap chill ya nai.
     
-    Bersamaan dengan kado ini dan surat ini. Gw melepaskan perasaan gw, gw gk mau ini menjadi musibah buat gw, dan mengulangi kesalahan yang gw lakukan di masa lalu. 
-    
-    Terakhir, gw mau bilang satu kalimat yang mungkin untuk yang pertama dan terakhir kalinya gw bilang ke lu: "I Love You Nai". Dan semoga lu mendapatkan kebahagiaan yang lu mau.`,
+    dan yang terakhir, sehat selalu ya nai. semoga lu dapat kebahagiaan yang lu mau 😁. aamiin`,
     photos: defaultPhotos,
   };
 
@@ -382,7 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "Menyiapkan lilin dan kue perayaan spesial... 🎂",
     "Menghangatkan melodi hari ulang tahunmu... 🎵",
     "Menyegel voucher dan surat penuh rahasia... ",
-    "Surprise kamu telah siap seutuhnya!",
+    "Surprise telah siap seutuhnya!",
   ];
 
   let currentLoadingPct = 0;
@@ -1013,6 +1009,9 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   const balloonPalette = ["#e67389", "#70d6ff", "#e5c38e", "#b388ff"];
+  const whatsappNumber = "6289607237171";
+  const voucherRedeemButton = document.getElementById("btnRedeemVoucher");
+  let poppedBalloonCount = 0;
 
   function renderBalloonsCluster() {
     if (!balloonCluster) return;
@@ -1027,6 +1026,11 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
 
       node.addEventListener("click", () => {
+        if (node.classList.contains("popped")) return;
+        node.classList.add("popped");
+        node.style.pointerEvents = "none";
+        poppedBalloonCount++;
+
         playPopFX();
         triggerMicroConfetti();
         node.style.transform = "scale(1.4)";
@@ -1039,6 +1043,18 @@ document.addEventListener("DOMContentLoaded", () => {
           balloonAffirmations[idx % balloonAffirmations.length],
           6000,
         );
+
+        if (
+          poppedBalloonCount === balloonPalette.length &&
+          voucherRedeemButton
+        ) {
+          const reward = rewardTitle
+            ? rewardTitle.textContent.trim()
+            : config.reward;
+          const message = `Halo bang, gw mau menukar voucher ulang tahun: ${reward}`;
+          voucherRedeemButton.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+          voucherRedeemButton.hidden = false;
+        }
       });
 
       balloonCluster.appendChild(node);
