@@ -74,11 +74,11 @@ document.addEventListener("DOMContentLoaded", () => {
     
     Terima kasih nai sudah menjadi teman yang baik. Di kesempatan kali ini gw juga mau ngasih tau, gw tuh suka sama lu nai. Tapi tenang, gw gk akan ngejarlu. Gw cuma mau bilang doang, gk ada maksud apapun. lagi pula, gw udh gk ada energi lagi untuk ngejar seseorang. Dan gw masih belum pantas dan siap. just friend juga not bad 😄. 
     
-    Dikehidupan yang sekali ini, sayang kalau kita tidak bisa bilang heheee. Gw juga gk mau memendam apapun, karena itu sangat mengganggu buat gw nai. 
+    Dikehidupan yang sekali ini, sayang kalau kita tidak bisa bilang heheee. Gw juga gk mau memendam apapun, karena itu sangat mengganggu buat gw nai.  
 
-    Gw gk tau setelah lu baca surat ini, lu bakal ngejauh atau nggk. tetap chill ya nai.
+    Gw gk tau setelah lu baca surat ini, lu bakal ngejauh atau nggk. tetap chill ya nai. maaf ya nai gw ngomong kaya gini.
     
-    dan yang terakhir, sehat selalu ya nai. semoga lu dapat kebahagiaan yang lu mau 😁. aamiin`,
+    dan yang terakhir, sehat selalu ya nai.`,
     photos: defaultPhotos,
   };
 
@@ -1011,7 +1011,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const balloonPalette = ["#e67389", "#70d6ff", "#e5c38e", "#b388ff"];
   const whatsappNumber = "6289607237171";
   const voucherRedeemButton = document.getElementById("btnRedeemVoucher");
-  let poppedBalloonCount = 0;
+  if (voucherRedeemButton) {
+    const reward = rewardTitle ? rewardTitle.textContent.trim() : config.reward;
+    const message = `Halo bang, gw mau menukar voucher ulang tahun: ${reward}`;
+    voucherRedeemButton.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
 
   function renderBalloonsCluster() {
     if (!balloonCluster) return;
@@ -1029,7 +1033,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (node.classList.contains("popped")) return;
         node.classList.add("popped");
         node.style.pointerEvents = "none";
-        poppedBalloonCount++;
 
         playPopFX();
         triggerMicroConfetti();
@@ -1043,18 +1046,6 @@ document.addEventListener("DOMContentLoaded", () => {
           balloonAffirmations[idx % balloonAffirmations.length],
           6000,
         );
-
-        if (
-          poppedBalloonCount === balloonPalette.length &&
-          voucherRedeemButton
-        ) {
-          const reward = rewardTitle
-            ? rewardTitle.textContent.trim()
-            : config.reward;
-          const message = `Halo bang, gw mau menukar voucher ulang tahun: ${reward}`;
-          voucherRedeemButton.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-          voucherRedeemButton.hidden = false;
-        }
       });
 
       balloonCluster.appendChild(node);

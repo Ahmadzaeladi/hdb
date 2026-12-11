@@ -1759,6 +1759,14 @@ html, body {
   height: 100px;
 }
 
+.balloon-hint {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .balloon-node {
   display: flex;
   flex-direction: column;
@@ -1834,10 +1842,6 @@ html, body {
 .btn-redeem-voucher i {
   width: 18px;
   height: 18px;
-}
-
-.btn-redeem-voucher[hidden] {
-  display: none;
 }
 
 /* Toast Message */
