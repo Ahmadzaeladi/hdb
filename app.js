@@ -72,13 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
     
     "Selamat Ulang Tahun Ya". Semoga panjang dan berkah umur, bahagia, dan sukses dalam segala hal.
     
-    Terima kasih nai sudah menjadi teman yang baik. Di kesempatan kali ini gw juga mau ngasih tau, gw tuh suka sama lu nai. Tapi tenang aja nai, gw gk akan ngejarlu. Gw cuma mau bilang doang, gk ada maksud apapun. lagi pula, gw udh gk ada energi lagi untuk ngejar seseorang. Dan gw masih belum pantas dan siap. just friend juga not bad 😄. 
-    
-    Dikehidupan yang sekali ini, sayang kalau kita tidak bisa bilang heheee. Gw juga gk mau memendam apapun, karena itu sangat mengganggu buat gw nai.  
+    Terima kasih ya, Nai, sudah menjadi teman yang baik. Senang rasanya bisa kenal dan berteman sama lu. Semoga ke depannya kita tetap bisa berteman baik, saling berbagi cerita, bercanda, dan sesekali bertukar pikiran tentang banyak hal.
 
-    Gw gk tau setelah lu baca surat ini, lu bakal ngejauh atau nggk. tetap chill ya nai. maaf ya nai gw ngomong kaya gini.
-    
-    dan yang terakhir, sehat selalu ya nai.`,
+Di kehidupan yang cuma sekali ini, jangan lupa menikmati hal-hal kecil yang sering kali kita anggap biasa. Semoga apa pun yang sedang lu usahakan bisa berjalan dengan lancar dan semua harapan baik lu satu per satu bisa terwujud.
+
+Dan yang terakhir, sehat selalu ya, Nai. Jangan terlalu keras sama diri sendiri. Semoga hari-hari lu ke depannya selalu dipenuhi hal-hal baik.`,
     photos: defaultPhotos,
   };
 
